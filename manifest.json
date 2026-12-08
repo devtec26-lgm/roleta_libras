@@ -1,0 +1,26 @@
+{
+    "id": "./",
+    "short_name": "Roleta Libras",
+    "name": "Jogo de adivinhação de palavras em Libras",
+    "description": "Jogo de adivinhação de palavras em Libras rodando direto do celular.",
+    "lang": "pt-BR",
+    "dir": "ltr",
+    "icons": [
+        {
+            "src": "icon-192.png",
+            "type": "image/png",
+            "sizes": "192x192"
+        },
+        {
+            "src": "icon-512.png",
+            "type": "image/png",
+            "sizes": "512x512"
+        }
+    ],
+    "start_url": "./",
+    "scope": "./",
+    "background_color": "#c3d9b2",
+    "theme_color": "#2ecc71",
+    "display": "standalone",
+    "orientation": "portrait"
+}

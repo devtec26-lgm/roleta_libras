@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roleta de Frases</title>
+  <link rel="manifest" href="manifest.json">
+  <script src="offline.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap');
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #325ff5;
+      background-image: url('backlibras.jpg');
+      background-size: cover;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+    }
+
+    header {
+      display: flex;
+      width: 90%;
+      text-align: center;
+      margin-bottom: 0;
+      justify-content: center;
+    }
+
+    .container {
+      background-color: hsla(239, 77%, 64%, 0.9);
+      padding: 2rem;
+      margin-top: 0;
+      border-radius: 12px;
+      box-shadow: 0 8px 10px rgba(0, 0, 0, 0.8);
+      text-align: center;
+      max-width: 480px;
+      width: 90%;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: normal;
+      color: #eff5fa;
+      font-family: 'Black Ops One', cursive;
+      text-shadow: 0 0 10px rgba(2, 24, 71, 0.8);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: #0a42ec;
+    }
+    #tema{
+      
+      font-size: 1.5rem;
+      color: #edf0f7;
+      font-weight: bold;
+      background-color: hsla(239, 76%, 45%, 0.8);
+      padding: 5px 8px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      max-width: 480px;
+    }
+    .tema{
+      color: #edf0f7;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+    .caixa-frase {
+      background-color: #1e1e2f;
+      padding: 1.5rem;
+      border-radius: 8px;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      border: 2px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    /* Destaque visual durante o giro e na parada */
+    .caixa-frase.girando {
+      border-color: #6c5ce7;
+      color: #b2bec3;
+    }
+
+    .caixa-frase.sorteada {
+      border-color: #00b894;
+      box-shadow: 0 0 15px rgba(0, 184, 148, 0.3);
+      color: #ffffff;
+    }
+
+    #frase-exibida {
+      font-size: 1.15rem;
+      line-height: 1.5;
+    }
+
+    button {
+      background-color: #3c59ae;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: #2bc798;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      background-color: #4b4b6a;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h2 id="tema">3° Mostra de conhecimentos em Libras</h2>
+</header>
+  <main class="container">
+    <h1>Roleta de Frases</h1>
+    <h2 class="tema">TEMA: "BEBIDAS"</h2>
+    
+    <div class="caixa-frase" id="caixa-frase">
+      <p id="frase-exibida">Clique no botão abaixo para girar a roleta! Responda em Libras</p>
+    </div>
+
+    <button id="btn-sortear">Girar Roleta</button>
+  </main>
+
+  <script>
+    const frases = [
+      "Qual bebida é considerada universal e fonte não renovável ?",
+      "Qual a bebida natural feita da materia prima do Açúcar?",
+      "Qual o nome da bebida feita com frutas e bastante consumida no almoço e lanches?",
+      "Qual a bebida natural que já vem pronta do fruto?",
+      "Uma bebida consumida mundialmente,tem cor escura,tomamos quente ou gelada e o Brasil é um dos maiores exportadores. ",
+      "Bebida natural com efeitos medicinais feito geralmente com ervas",
+      "Única bebida de origem animal utilizada na produção de varios alimentos ",
+      "Bebida de origem animal com sabor de chololate.",
+      "Bebida enriquecida com lactobacilos",
+      "Bebida muito consumida por atletas para para repor energia",
+      "Bebida gaseificada capaz de inibir o sono",
+      "Bebida derivada do leite que ajuda na flora intestinal",
+      "Bebida feita com o suco da uva fermentada,considerada a bebida dos Deuses na mitologia.",
+      "Bebida derivads da fermentacão do trigo e lupus, é consumida gelada e pode ser com ou sem alcool.",
+      "Bebida derivada da Cerveja que possui muita espuma",
+      "Bebida alcoolica derivada da cana de açúcar",
+      "Bebida feita com cachaça+acúcar e limão","Bebida feita com vodka+açucar e limão","Bebida feita com leite + sorvete e chocolate",
+      "Bebida feita com fruta + leite e tem consistência cremosa",
+      "Bebida industrializada gaseificada consumida gelada em diversas ocasiões",
+      "Bedida espumante muito consumida em festa de final de ano.",
+      "bebida feita com fruta curtida na cachaça. Não existe sinal em libras",
+      "desafie um amigo a descobrir o nome da bebida"
+    ];
+
+    const caixaFrase = document.getElementById("caixa-frase");
+    const elementoFrase = document.getElementById("frase-exibida");
+    const botaoSortear = document.getElementById("btn-sortear");
+
+    let indiceAnterior = -1;
+
+    function girarRoleta() {
+      // Bloqueia o botão durante a animação
+      botaoSortear.disabled = true;
+      caixaFrase.classList.remove("sorteada");
+      caixaFrase.classList.add("girando");
+
+      // Define previamente a frase vencedora (sem repetir a última)
+      let indiceFinal;
+      do {
+        indiceFinal = Math.floor(Math.random() * frases.length);
+      } while (indiceFinal === indiceAnterior && frases.length > 1);
+      indiceAnterior = indiceFinal;
+
+      let tempoEspera = 50; // Velocidade inicial em milissegundos
+      const tempoMaximo = 400; // Velocidade limite antes de parar
+      let indiceAtual = 0;
+
+      function proximoPasso() {
+        // Mostra uma frase provisória enquanto gira
+        elementoFrase.textContent = frases[indiceAtual];
+        indiceAtual = (indiceAtual + 1) % frases.length;
+
+        // Aumenta o tempo gradualmente para dar efeito de desaceleração
+        tempoEspera *= 1.15;
+
+        if (tempoEspera < tempoMaximo) {
+          setTimeout(proximoPasso, tempoEspera);
+        } else {
+          // Para na frase sorteada
+          elementoFrase.textContent = `"${frases[indiceFinal]}"`;
+          caixaFrase.classList.remove("girando");
+          caixaFrase.classList.add("sorteada");
+          botaoSortear.disabled = false;
+        }
+      }
+
+      proximoPasso();
+    }
+
+    botaoSortear.addEventListener("click", girarRoleta);
+  </script>
+</body>
+</html>
